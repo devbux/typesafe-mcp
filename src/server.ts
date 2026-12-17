@@ -507,8 +507,9 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
         "bottom, left, right, each 0..1) plus a confidence value, under " +
         'the question name "answer". The image must be in the request: ' +
         "reference it from the state or the instructions and pass it in " +
-        "assets. Box needs Jev 1.14, so this tool sends jev-1.14.0 " +
-        "unless you pass another model (jev-preview also works). " +
+        "assets. Box needs Jev 1.14 or later, so this tool sends " +
+        "jev-1.14.0 unless you pass another model (jev-1.16.0 and " +
+        "jev-preview also work). " +
         "A Box answer is always a box, even when the target is absent; " +
         "pair it with jev_noul when you need a presence check.",
       inputSchema: {
@@ -527,7 +528,7 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
           .min(1)
           .optional()
           .describe(
-            "Optional Jev model id override (default: jev-1.14.0, because Box requires Jev 1.14).",
+            "Optional Jev model id override (default: jev-1.14.0, because Box requires Jev 1.14 or later).",
           ),
         long_context: longContextSchema,
       },

@@ -4,8 +4,10 @@
  * - `TYPESAFE_API_KEY`  — Bearer token for the TypeSafe AI API. Optional at
  *   startup: the server must be able to start (and list its tools) without a
  *   key; tools return a clear error naming this variable when it is missing.
- * - `TYPESAFE_BASE_URL` — API base URL (default `https://api.typesafe.ai`).
- * - `TYPESAFE_JEV_MODEL` — Jev model id to request (default `jev-latest`).
+ * - `TYPESAFE_BASE_URL` — API base URL (default `https://api.typesafe.ai`;
+ *   `https://api.us.typesafe.ai` requests US-only processing).
+ * - `TYPESAFE_JEV_MODEL` — Jev model id to request (default `jev-latest`;
+ *   pin e.g. `jev-1.16.0` to opt in to a specific model).
  */
 
 export interface TypesafeConfig {

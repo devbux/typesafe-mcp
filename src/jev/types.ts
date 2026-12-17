@@ -63,8 +63,8 @@ export interface NoulQuestion {
 
 /**
  * A Box question: find where something is in an image. Takes no criteria.
- * Requires an image in the request and a Jev 1.14 model
- * (`jev-1.14.0` or `jev-preview`).
+ * Requires an image in the request and a Jev 1.14-or-later model
+ * (`jev-1.14.0`, `jev-1.16.0`, or `jev-preview`).
  */
 export interface BoxQuestion {
   type: "box";

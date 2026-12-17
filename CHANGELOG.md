@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-17
+
+### Changed
+
+- Documented TypeSafe's Jev 1.16 release (December 16, 2026): the first
+  LTSafe model (`jev-1.16.0`, guaranteed for 24 months), now the target
+  of the `jev-preview` alias, plus the US-only endpoint
+  `https://api.us.typesafe.ai` (1.1× the model rate), reachable through
+  the existing `TYPESAFE_BASE_URL` variable. Box tool descriptions now
+  say Jev 1.14 or later, since `jev-1.16.0` also supports Box.
+- No defaults changed, deliberately: `jev-latest` still points to
+  `jev-1.14.0` and `jev_box` still sends `jev-1.14.0`, because answers
+  and probabilities can shift between model versions. Pin `jev-1.16.0`
+  via `TYPESAFE_JEV_MODEL` or the per-call `model` argument to opt in,
+  after evaluating it against any tuned confidence thresholds. Tool
+  names, input schemas, and environment variables are unchanged.
+
 ## [0.2.3] - 2026-10-25
 
 - Updated `zod` to 4.x (major dependency upgrade, adopted deliberately

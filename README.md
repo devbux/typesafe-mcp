@@ -139,8 +139,16 @@ config and replace the placeholder key.
 | Environment variable | Default | Description |
 | --- | --- | --- |
 | `TYPESAFE_API_KEY` | _(unset)_ | Bearer API key for the TypeSafe AI API. Required for tool calls; the server still starts without it. |
-| `TYPESAFE_BASE_URL` | `https://api.typesafe.ai` | Base URL of the TypeSafe AI API. |
+| `TYPESAFE_BASE_URL` | `https://api.typesafe.ai` | Base URL of the TypeSafe AI API. Set `https://api.us.typesafe.ai` for US-only processing (billed at 1.1× the model rate). |
 | `TYPESAFE_JEV_MODEL` | `jev-latest` | Jev model id to request. Can be overridden per call with the tools' optional `model` argument. Use `jev_list_models` to see what is available. |
+
+As of December 2026, `jev-latest` points to `jev-1.14.0` (the latest
+stable release) and `jev-preview` points to `jev-1.16.0`, TypeSafe's
+first LTSafe model, guaranteed for 24 months from its December 16, 2026
+launch. The defaults above are unchanged: answers and probabilities can
+shift between model versions, so evaluate `jev-1.16.0` on your own data
+before pinning it via `TYPESAFE_JEV_MODEL` or a per-call `model`
+override, especially if you have tuned confidence thresholds.
 
 ## Tools
 
@@ -191,7 +199,7 @@ never your API key.
 {
   "type": "box",
   "instructions": "the coffee mug in `kitchen_photo`"
-  // box takes no criteria; it needs an image in the request and Jev 1.14
+  // box takes no criteria; it needs an image in the request and Jev 1.14+
 }
 ```
 
@@ -237,9 +245,10 @@ Rules from the TypeSafe docs:
   the `TypeSafe-Danger-Zone-Images: true` header whenever a request has
   assets or a Box question. TypeSafe marks these features experimental —
   formats and limits may change between releases.
-- Jev **1.13 and 1.14** both accept images. **Box questions need Jev 1.14**:
-  send `jev-1.14.0` or `jev-preview` as the model (`jev_box` defaults to
-  `jev-1.14.0`). A Box answer is always a box, even when the target is
+- Jev **1.13, 1.14 and 1.16** all accept images. **Box questions need
+  Jev 1.14 or later**: send `jev-1.14.0`, `jev-1.16.0`, or `jev-preview`
+  as the model (`jev_box` still defaults to `jev-1.14.0`). A Box answer
+  is always a box, even when the target is
   absent — pair it with a `noul` presence check when that matters.
 - The API also accepts multipart uploads; MCP tool calls carry JSON, so this
   server always uses the base64 form.
